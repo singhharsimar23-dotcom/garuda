@@ -94,7 +94,7 @@ Anomaly detection uses Kullback-Leibler divergence against a Gaussian baseline b
 
 ### EPPI — Kernel Process Provenance & Cloud C2 Detection
 
-EPPI attaches non-invasive eBPF kprobes directly to kernel entry points: `execve`, `mmap`, `clone`, `tcp_connect`. It tracks every process spawned, every executable memory region created, and every outbound TCP connection — all with full parent–child lineage.
+EPPI attaches non-invasive eBPF kprobes directly to kernel entry points: `execve`, `mmap`,  `tcp_connect`. It tracks every process spawned, every executable memory region created, and every outbound TCP connection — all with full parent–child lineage.
 
 The critical capability: **cloud C2 classification**. When a process connects to `discord.com`, `hooks.slack.com`, `supabase.co`, or `firebase.io`, EPPI cross-references the connecting process's lineage against known-good baselines. A browser connecting to Discord is fine. A system binary that was spawned from a Word document connecting to Discord is an immediate escalation.
 
